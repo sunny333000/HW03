@@ -1,0 +1,10 @@
+corpus/
+HW03/data/
+HW03/outputs/
+*.joblib
+*.safetensors
+*.bin
+__pycache__/
+.venv/
+tw_model.json
+SignalCheck.html

@@ -1,0 +1,110 @@
+{
+  "scam": {
+    "v4": {
+      "flags": 23,
+      "unknown": 0,
+      "total": 34
+    },
+    "v5": {
+      "flags": 29,
+      "unknown": 0,
+      "total": 34
+    }
+  },
+  "legit": {
+    "v4": {
+      "flags": 6,
+      "unknown": 0,
+      "total": 25
+    },
+    "v5": {
+      "flags": 0,
+      "unknown": 0,
+      "total": 25
+    }
+  },
+  "ptt": {
+    "v4": {
+      "flags": 259,
+      "unknown": 329,
+      "total": 2698
+    },
+    "v5": {
+      "flags": 205,
+      "unknown": 329,
+      "total": 2698
+    }
+  },
+  "extra_scam": {
+    "v4": {
+      "flags": 8,
+      "unknown": 0,
+      "total": 8
+    },
+    "v5": {
+      "flags": 8,
+      "unknown": 0,
+      "total": 8
+    }
+  },
+  "extra_bank": {
+    "v4": {
+      "flags": 0,
+      "unknown": 0,
+      "total": 3
+    },
+    "v5": {
+      "flags": 0,
+      "unknown": 0,
+      "total": 3
+    }
+  },
+  "extra_logistics": {
+    "v4": {
+      "flags": 0,
+      "unknown": 0,
+      "total": 1
+    },
+    "v5": {
+      "flags": 0,
+      "unknown": 0,
+      "total": 1
+    }
+  },
+  "extra_shopping": {
+    "v4": {
+      "flags": 0,
+      "unknown": 0,
+      "total": 1
+    },
+    "v5": {
+      "flags": 0,
+      "unknown": 0,
+      "total": 1
+    }
+  },
+  "fresh_scam": {
+    "v4": {
+      "flags": 2,
+      "unknown": 0,
+      "total": 2
+    },
+    "v5": {
+      "flags": 2,
+      "unknown": 0,
+      "total": 2
+    }
+  },
+  "fresh_bank": {
+    "v4": {
+      "flags": 2,
+      "unknown": 0,
+      "total": 2
+    },
+    "v5": {
+      "flags": 1,
+      "unknown": 0,
+      "total": 2
+    }
+  }
+}

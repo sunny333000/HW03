@@ -1,0 +1,260 @@
+[
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://en.cofacts.tw/article/flmkobp4szpp",
+  "text": "台灣郵政：您的包裹遞送異常，因收貨地址無人簽收，已運回倉庫保管，請及時更新正確收貨地址"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://zh.cofacts.tw/article/1tpc6oj7sm1pw",
+  "text": "您的包裹地址不正確，無法送達您指定的地址"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/z9emq5i9a4ic",
+  "text": "FET到期提醒 您的門號尚有8956點即將到期請盡快兌換獎品逾期作廢"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://cofacts.tw/reply/RSG6g4oBZifh7hHIaU76",
+  "text": "中華電信會員回饋提示 您的帳戶5340積分將於今日內到期逾期將作廢"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://en.cofacts.tw/article/zm4z3mp0r4kc",
+  "text": "請問您近期有使用您的個資並綁定金融卡帳戶認證，透過信用付的方式到我們網絡商店進行購物嗎"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/kd62npefntl9",
+  "text": "您好 我這邊查詢到您的這筆撥款交易失敗 導致無法給您入帳。若您遇到轉帳失敗情況，這邊為您接通專人專員處理"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/1pkcvgfcka11m",
+  "text": "臺灣自來水公司提醒您：您的賬戶已經欠費68.67請儘快儲值否則將在24小時後停水"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://zh.cofacts.tw/article/137nzqpgctqei",
+  "text": "貴用戶連續2期代繳扣款失敗，現已取消您的代繳帳號，日後改寄水費通知單供您繳費，點擊查看方案"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://zh.cofacts.tw/article/31ibdfbbft0bm",
+  "text": "您好，經查詢核實由於您的賣場尚未簽署金流服務協議，導致賣場的收付款通道被安全系統自動關閉"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/1djd2hm0clwm3",
+  "text": "您好，這是由於最近遭受駭客攻擊，全網系統更新升級，您賣場這邊沒有完善個人資訊，所以需要進行自助認證"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://en.cofacts.tw/article/9uppx4vodug0",
+  "text": "為保障您的帳戶安全，我們已暫時停用您的支付服務，直到完成帳戶及銀行卡所有權的驗證"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/3u6hku4lmzdgr",
+  "text": "如您未曾進行此交易，為保障您的帳戶安全，請儘速點擊下方連結取消交易或聯繫客服處理"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/2yqgmmyv3f9ik",
+  "text": "若您未於今日23:59前提交備案，您將需負擔這筆高額醫療費與相關罰"
+ },
+ {
+  "split": "test",
+  "label": "scam",
+  "url": "https://zh.cofacts.tw/article/tkgv1jzi4p1x",
+  "text": "經查詢核實由於您的賣場尚未重新認證簽署三大保障，為保障買賣雙方交易安全系統將此訂單凍結"
+ },
+ {
+  "split": "test",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/1lh5wuv9ao530",
+  "text": "麻煩跟客服說明一下原因，告知您是個資外洩他人盜用您的個資進行購買，請客服幫您止付掉這個訂單就可以了"
+ },
+ {
+  "split": "test",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/2w2s5n598g2ue",
+  "text": "請提供身分證 健保卡 現在先幫您提交初審評估哦"
+ },
+ {
+  "split": "test",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/2nemfr3e32pmq",
+  "text": "台灣自來水：您於9月尚有270元帳單未繳，請於10月16日前繳納"
+ },
+ {
+  "split": "test",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/1hr35mw3k8pe3",
+  "text": "您的货件编号000尚未送达，原因如下：地址不正确"
+ },
+ {
+  "split": "test",
+  "label": "scam",
+  "url": "https://cofacts.tw/reply/AzDkUKABEY7yIwhpsBpT",
+  "text": "偵測到異常交易通知，金額9830元"
+ },
+ {
+  "split": "train",
+  "label": "bank",
+  "url": "https://www.ptt.cc/bbs/creditcard/M.1423413035.A.C58.html",
+  "text": "您好，中信卡刷卡確認：您於02/08刷卡3000元。如有疑問請致電卡片背面電話"
+ },
+ {
+  "split": "train",
+  "label": "bank",
+  "url": "https://www.ptt.cc/bbs/creditcard/M.1521431696.A.29A.html",
+  "text": "國泰世華銀行信用卡收件通知：本行已收到您的信用卡申請文件，將儘速進行作業"
+ },
+ {
+  "split": "train",
+  "label": "bank",
+  "url": "https://www.ptt.cc/bbs/creditcard/M.1521431696.A.29A.html",
+  "text": "您的國泰世華信用卡電子帳單已申辦成功，首期將同時寄發紙本及電子帳單"
+ },
+ {
+  "split": "train",
+  "label": "bank",
+  "url": "https://www.ptt.cc/bbs/creditcard/M.1521431696.A.29A.html",
+  "text": "您申請的國泰世華信用卡已核發，請留意近期寄卡郵件或領卡通知"
+ },
+ {
+  "split": "test",
+  "label": "bank",
+  "url": "https://www.ptt.cc/bbs/creditcard/M.1494828633.A.B74.html",
+  "text": "感謝您於4月23日23時43分刷玉山卡繳牌照稅15210元"
+ },
+ {
+  "split": "test",
+  "label": "bank",
+  "url": "https://www.ptt.cc/bbs/creditcard/M.1356195534.A.25A.html",
+  "text": "謝謝您申辦中國信託信用卡，您的卡片已核發，請留意近三至五天掛號郵件"
+ },
+ {
+  "split": "test",
+  "label": "bank",
+  "url": "https://www.ptt.cc/bbs/creditcard/M.1356195534.A.25A.html",
+  "text": "本行已收到您的信用卡申請文件，審核需3至5個工作天"
+ },
+ {
+  "split": "train",
+  "label": "logistics",
+  "url": "https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=TTDV%2C112%2C%E8%A8%B4%2C11%2C20231130%2C1",
+  "text": "商品到店通知：物流配編000已送達全家門市，請您攜帶證件前往取貨，謝謝"
+ },
+ {
+  "split": "train",
+  "label": "logistics",
+  "url": "https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=TTDV%2C112%2C%E8%A8%B4%2C11%2C20231130%2C1",
+  "text": "您訂購的商品10/1送達全家門市請在10/7前完成取貨，如本人有事無法領取，可請朋友或家人代拿"
+ },
+ {
+  "split": "train",
+  "label": "logistics",
+  "url": "https://judgment.judicial.gov.tw/FJUD/printData.aspx?id=TTDV%2C112%2C%E8%A8%B4%2C11%2C20231130%2C1",
+  "text": "您訂購的商品已送達全家門市取貨編號000請於10/17前取貨"
+ },
+ {
+  "split": "test",
+  "label": "logistics",
+  "url": "https://www.ptt.cc/bbs/CVS/M.1558592017.A.616.html",
+  "text": "您訂購的XXXXX商品已送達全家OO店取貨編號XXXX請於5/21前取貨"
+ },
+ {
+  "split": "train",
+  "label": "shopping",
+  "url": "https://www.ptt.cc/bbs/MobileComm/M.1542793624.A.69A.html",
+  "text": "LINE MOBILE訂單處理通知 感謝您的申辦，很抱歉由於雙11活動反應熱烈造成系統壅塞，以致您的訂單未成立已於11/19完成退款"
+ },
+ {
+  "split": "test",
+  "label": "shopping",
+  "url": "https://www.ptt.cc/bbs/ask/M.1712055825.A.DB0.html",
+  "text": "您的訂單已抵達取件門市，請於2024-04-03前取件，並於取貨時付款"
+ },
+ {
+  "split": "train",
+  "label": "template",
+  "url": "https://rules.momo.com.tw/standard/00012/",
+  "text": "親愛的顧客您好：您的商品將於12月10日出貨，您可在momo購物網會員中心訂單查詢配送資訊"
+ },
+ {
+  "split": "train",
+  "label": "template",
+  "url": "https://www.eztrust.com.tw/ezweb-v2-line",
+  "text": "您好，您訂購的商品已經交給黑貓宅急便，物流單號000，可以到黑貓的網站查詢貨態"
+ },
+ {
+  "split": "train",
+  "label": "template",
+  "url": "https://www.jzdailys.com/2026/11/shipping-notification-templates.html",
+  "text": "您的商品已寄往指定門市，到店後將發送取件通知"
+ },
+ {
+  "split": "train",
+  "label": "template",
+  "url": "https://www.jzdailys.com/2026/11/shipping-notification-templates.html",
+  "text": "訂單000已寄出，付款方式為貨到付款"
+ },
+ {
+  "split": "train",
+  "label": "template",
+  "url": "https://freecome.com.tw/website/question_list/1",
+  "text": "您已超過一定比率訂單未至指定門市取貨，故本公司已先暫時停止您的門市付款交易"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/1icun13aeh2cd",
+  "text": "我們受邀財經專家委託組織免費的股友交流社群"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/30qtnoozogyp6",
+  "text": "每週飆股佈局漲幅10-35%，勝率高、技術精，您可點擊連結加為好友"
+ },
+ {
+  "split": "test",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/6qik35f5iq2",
+  "text": "老師您好，我的資金準備好了，要預約明日外派服務"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/cnP9XpEBd3gcY0LpjzPT",
+  "text": "在嗎，恭喜您中獎啦，被抽中了第三位幸運兒"
+ },
+ {
+  "split": "train",
+  "label": "scam",
+  "url": "https://zh.cofacts.tw/article/1HFKgpABd3gcY0LpAubV",
+  "text": "麻煩您提供一下你的銀行帳號和名字"
+ },
+ {
+  "split": "test",
+  "label": "scam",
+  "url": "https://cofacts.tw/article/tznwafte7axu",
+  "text": "好的，明天會給您安排發貨，5-7天到貨，到貨時會簡訊通知您，由於手機手錶是貴重物品，第一時間去簽收"
+ }
+]

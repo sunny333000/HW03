@@ -1,0 +1,86 @@
+[
+ {
+  "url": "https://zh.cofacts.tw/article/1eo5zddp7zkwx",
+  "text": "您好，系統為您出款時發現您的帳號錯誤，由於失敗，系統暫時已凍結您的貸款",
+  "label": "scam",
+  "split": "train"
+ },
+ {
+  "url": "https://cofacts.tw/article/2uts90vdts8he",
+  "text": "這邊跟您做基本資料的確認，稍後幫您安排專員諮詢",
+  "label": "scam",
+  "split": "test"
+ },
+ {
+  "url": "https://cofacts.tw/article/smqlklnzntsl",
+  "text": "這邊幫您對接我們專員 由他為您處理這筆款項的問題",
+  "label": "scam",
+  "split": "train"
+ },
+ {
+  "url": "https://cofacts.tw/article/19ddur5mo1ufr",
+  "text": "目前這是我們合作的兼職網站，透過我們的會員來創造流量及點擊率",
+  "label": "scam",
+  "split": "test"
+ },
+ {
+  "url": "https://cofacts.tw/article/mvuulg6uavbl",
+  "text": "您好，我們是資安調查協助團隊，目前正在協助處理多起網路投資糾紛案件",
+  "label": "scam",
+  "split": "train"
+ },
+ {
+  "url": "https://en.cofacts.tw/article/1jk230e7l9hyd",
+  "text": "如果您未授權此交易或不希望繼續扣款，請立即聯絡客服取消或",
+  "label": "scam",
+  "split": "train"
+ },
+ {
+  "url": "https://cofacts.tw/article/D_zybYYBC7Q3lHuU7QTU",
+  "text": "我們最近未能驗證您的付款信息，我們沒有為您的帳戶保留任何記錄，因此我們需要請您完成一個簡短的驗證過程",
+  "label": "scam",
+  "split": "train"
+ },
+ {
+  "url": "https://www.ptt.cc/bbs/Bank_Service/M.1521781012.A.27F.html",
+  "text": "兆豐商銀開立數位帳號簡訊驗證碼如下：000000，自系統發送後５分鐘內有效",
+  "label": "bank",
+  "split": "train"
+ },
+ {
+  "url": "https://www.ptt.cc/bbs/Bank_Service/M.1521781012.A.27F.html",
+  "text": "您申請數位帳戶資料本行已受理，待本行審核完成需3至5個工作天",
+  "label": "bank",
+  "split": "train"
+ },
+ {
+  "url": "https://www.ptt.cc/bbs/Bank_Service/M.1521781012.A.27F.html",
+  "text": "兆豐銀行通知：您所申請數位帳戶已開立成功，金融卡將於兩週內以掛號方式寄送到開戶留存之通訊地址",
+  "label": "bank",
+  "split": "train"
+ },
+ {
+  "url": "https://www.ptt.cc/bbs/e-shopping/M.1609446708.A.784.html",
+  "text": "您的快件已到達京東專線臺灣日本，快遞員為您送件",
+  "label": "logistics",
+  "split": "train"
+ },
+ {
+  "url": "https://www.ptt.cc/bbs/creditcard/M.1571052083.A.D79.html",
+  "text": "台新貴賓您好，您申請信用卡永久額度調整已核准，將於次一個工作日生效",
+  "label": "bank",
+  "split": "train"
+ },
+ {
+  "url": "https://www.ptt.cc/bbs/creditcard/M.1359967954.A.CE5.html",
+  "text": "親愛的客戶您好，非常感謝您的來信，我們已將您提供的文件資料轉請相關單位處理",
+  "label": "bank",
+  "split": "test"
+ },
+ {
+  "url": "https://www.ptt.cc/bbs/creditcard/M.1514030944.A.0FA.html",
+  "text": "誠摯感謝您申請遠東商銀信用卡，很抱歉現行無法核准您的申請，希望將來有機會能再為您服務",
+  "label": "bank",
+  "split": "test"
+ }
+]

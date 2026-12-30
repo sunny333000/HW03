@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>訊息守門員 | Signal Check</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1110px;padding:3vw;background:#eef4f4;color:#16354a;font:16px/1.65 system-ui,"Microsoft JhengHei"}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header b{font-size:20px}small,footer,p{color:#526b78;font-size:14px}section{margin:24px 0;padding:30px 4%;border-radius:22px;color:white;background:repeating-radial-gradient(circle at 92% 60%,transparent 0 22px,#79fbe21a 23px 24px),linear-gradient(115deg,#102c45 40%,#087971)}section span{color:#7debd6;letter-spacing:3px;font:bold 12px monospace}h1{font-size:clamp(25px,4vw,38px);margin:8px 0}main{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}article,details{background:white;border-radius:19px;padding:25px;box-shadow:0 6px 26px #143d5110}h2{font-size:19px;margin:0 0 14px}i{color:#098477;font: bold 15px monospace;margin-right:10px}button,textarea{font:inherit;border:1px solid #cadada;color:inherit;border-radius:11px;background:white;padding:9px 15px}button,summary{cursor:pointer;font-weight:600}button:hover{background:#e2f6ef}#samples button{font-size:14px;padding:6px 11px;margin:4px 6px 4px 0}textarea{width:100%;height:162px;resize:vertical;margin:14px 0 2px;padding:16px;background:#f8fbfc}#go{background:#00776e;color:white;flex:1}#go:disabled{opacity:.45;cursor:default}#answer{overflow-wrap:anywhere}h3{padding:14px;background:#edf4f6;border-radius:10px;margin:12px 0}.alert{background:#fff0df;color:#93400d}mark{background:#ffe1a9}details,footer{margin-top:20px}li{margin:8px 0}blockquote{margin:12px 0;border-left:3px solid #dfab4f;padding-left:14px;white-space:pre-wrap}table{width:100%;text-align:left;font-size:14px}td{border-bottom:1px solid #dae6e7;padding:6px 0}@media(max-width:740px){main{display:block}article{margin-bottom:15px;padding:18px}body{padding:16px}}
+</style>
+<header><b>◈　訊息守門員</b><small>●　瀏覽器內分析 · 不上傳訊息</small></header>
+<section><span>SIGNAL CHECK　/　TW 5.0</span><h1>這則訊息，值得相信嗎？</h1>先看看哪些字句需要查證，再決定要不要回覆。</section>
+<main><article><h2><i>01</i><label for="msg">輸入訊息</label></h2><div id="samples"></div>
+<textarea id="msg" maxlength="2000" placeholder="貼上簡訊或對話內容，請先遮掉姓名、帳號與驗證碼。"></textarea>
+<div class="bar"><small>Ctrl + Enter 分析</small><small id="count"></small></div><br>
+<div class="bar"><button id="reset">清除</button><button id="go">分析訊息　→</button></div></article>
+<article><h2><i>02</i>分析結果</h2><div id="answer" aria-live="polite"></div></article></main>
+<details><summary>模型比較與資料限制</summary><p>台灣輔助模型使用 11,122 句 PTT 生活問答、34 則機關引用的詐騙訊息及 7 則正常通知，另加入 22 則 Cofacts 風險片段、13 則公開通知、5 則範例及 18 則自編一般訊息。PTT 為近似一般對話的公開資料，未經逐筆標註。兩個模型皆為 LinearSVC，輸出分數不代表機率。</p><p>資料來源：Riyuechang / PTT Corpus v2、Larryveryhandsome / tw-scam-guard、Cofacts 與公開轉貼。詳見 sources_v4.json 和 sources_v5.json。以下為原模型的合成資料成績。</p>METRICS</details>
+<footer>中文訊息風險辨識研究　·　僅供輔助判讀<small>TF-IDF　×　MODELNAME</small></footer>
+<script>
+const [dict,bias,chars]=PAYLOAD;
+function score(raw){
+let t=Array.from(raw.normalize('NFKC'),c=>chars[c]||c).join('').toLowerCase().replace(/https?:\/\/\S+|www\.\S+/gu,' URL ').replace(/\p{Nd}+/gu,' NUM ').replace(/\s+/gu,'').toLowerCase()
+let a=Array.from(t),counts=new Map(),sum=0,norm=0
+for(let i=0;i<a.length;i++)for(let k=2;k<=4&&i+k<=a.length;k++){
+let w=a.slice(i,i+k).join('')
+if(Object.hasOwn(dict,w)) counts.set(w,(counts.get(w)||0)+1)}
+for(let [w,n] of counts){let [idf,coef]=dict[w],x=(1+Math.log(n))*idf;sum+=x*coef;norm+=x*x}
+return norm?bias+sum/Math.sqrt(norm):null}
+// Apply local policy separately from the original SVM score.
+const [twDict,twBias]=TW_DATA
+function localScore(raw){
+ const t=raw.normalize('NFKC').toLowerCase().replace(/https?:\/\/[^\s，。]+|www\.[^\s，。]+/gu,'網址').replace(/[0-9]+/g,'0').replace(/[^一-鿿a-z0-9]/gu,'')
+ let count=new Map(),sum=0,norm=0
+ for(let i=0;i<t.length;i++)for(let k=1;k<=3&&i+k<=t.length;k++){
+  let w=t.slice(i,i+k)
+  if(Object.hasOwn(twDict,w))count.set(w,(count.get(w)||0)+1)
+ }
+ for(const [w,n] of count){let [idf,c]=twDict[w],x=idf*(1+Math.log(n));sum+=x*c;norm+=x*x}
+ return norm?twBias+sum/Math.sqrt(norm):null
+}
+function classify(raw,v,enable=true){
+ const t=raw.normalize('NFKC').replace(/[\s\u200b-\u200d\ufeff]/gu,'')
+ const request=/匯款|轉帳|转账|轉給|借我.{0,6}(元|塊|萬|千|錢)|代墊|幫我墊|付款|繳費|補繳|支付|充值|點數|保证金|保證金|手續費|先繳|先交|領取|退款|提款|提領|扣款|客服|凍結|帳戶|帳號|網銀|信用卡|驗證碼|验证码|密碼|otp|atm|投資|獲利|中獎|日薪|加(line|我)|私訊|https?:|www\.|點擊|點此|登入|操作|认证|認證|穩賺|安全帳戶|個資|急用/i
+ const strong=/飆股|領明牌|股市老師|(?:驗證碼|otp).{0,8}(傳|給我)|https?:|www\.|(請|立即|快點|先|幫我|麻煩|立刻).{0,12}(匯款|轉帳|轉給我|買.{0,5}點數|支付|繳|墊|付款|充值|交保證金)|保證獲利|穩賺|安全帳戶|解除分期|操作ATM|加(line|我).{0,8}(客服|領取)|(?:回傳|傳送|提供|輸入|告訴我).{0,10}(驗證碼|密碼|otp|信用卡)|(?:驗證碼|六位數|密碼).{0,8}(傳|給我)|(?:借我|急用).{0,5}[萬千]|(中獎|抽中).{0,15}(稅|費|繳)/i
+ const notice=/(請勿|不要|切勿|不可|別把).{0,12}(驗證碼|密碼|otp)|小心.{0,6}詐騙|轉帳收到|轉帳給你了|已經.{0,8}轉給|已付款/i
+ const everyday=/(借我.{0,5}(筆記|課本|筆|充電線|雨傘|橡皮擦)|早餐|午餐|晚餐|便當|手搖|吃飯|宵夜|上課|下課|公車|捷運|機車|下班|回家|晚安|倒垃圾|幾點出門|再約|等等見|雨停|到家|這部劇)/
+ const local=enable?localScore(raw):null
+ const danger=/連結|網址|點擊|點選|綁定|加好友|加line|回傳|輸入|提供.{0,6}(帳號|個資|密碼)|繳納|異常|逾期|欠費|停用|認證|凍結|退款失敗|未繳|支付|匯款|轉帳|補繳|登入|[a-z0-9-]+\.[a-z]{2,}/i.test(t)
+ const pressure=/(欠|債|借|貨款).{0,22}(上門|找麻煩|別透露|不要告訴|保密|付清)|(?:USDT|泰達幣|虛擬幣).{0,15}(福利|獎金|返利|回饋)|(?:股票|中籤).{0,20}(刑責|違約交割)|免費(?:送|贈).{0,26}(自付|負擔|先付).{0,4}(運費|手續費)|(?:存款|款項|資金|該筆錢).{0,16}(被當成非法|洗錢嫌疑|監管帳戶)/i.test(t)
+ if(pressure)return 'pressure'
+ const advisory=/(?:雷雨|海嘯|颱風|強風|地震|空襲|土石流|疫情|豪雨|停水|停電).{0,12}(?:警報|告警|通知|即時訊息|防災|淨水場|維修)/.test(t)
+ if(advisory&&!danger&&!strong.test(t)&&!request.test(t)&&!/(?:電話|掃描|填寫|聯絡|款項|帳戶|個資|客服|提供|驗證|繳|匯|投資|付款|連結|加賴|加line|轉入|轉給|點此|進入|簡訊回覆)/i.test(t))return 'advisory'
+ const routine=/卡片已核發|掛號郵件|已收到.{0,8}申請文件|信用卡已核發|電子帳單|卡片背面電話|刷.{0,6}卡繳|扣繳成功|已送達.{0,14}(門市|店)|抵達取件門市|取貨編號|攜帶證件.{0,8}取貨|訂單.{0,10}(已成立|已出貨|付款成功)|防災|演習|地震|警報|停電|停水|暫停供電/.test(t)
+ const status=/(?:申請|審核|金融卡|信用卡|額度|開戶|審查).{0,18}(?:已核准|無法核准|未核准|已受理|已開立|申請成功|審核完成|調整成功|已寄出)|(?:文件|資料).{0,8}(?:轉請|轉交).{0,6}(?:單位|部門)/.test(t)
+ if(status&&local!==null&&local< -0.35&&!strong.test(t)&&!danger&&!/(?:繳|款|費用|憑證|OTP|驗證|帳號|傳送|提供.{0,4}卡|身分證|操作|連絡|聯絡|客服|加賴|回覆|電話|掃碼|點此|儲值|密碼|匯|轉帳|貸款)/i.test(t))return 'routine'
+ const residual=t.replace(/信用卡(?=申請文件|已核發|電子帳單)|申辦[^，。]{0,10}信用卡|(?:取貨時|取件時|貨到)付款/g,'')
+ const extraAction=/請加|加我|加賴|掃描|掃碼|認證|繳費|填寫|回覆|傳給|告知|私訊|繳款|聯繫|點此|操作|急用|款項|解鎖|解除|確認身分|憑證|交易失敗|轉交|密碼|驗證碼|卡號|安全碼|otp/i.test(t)
+ if(local!==null&&!strong.test(t)&&!danger&&!extraAction&&!request.test(residual)&&routine&&local< -0.40)return 'routine'
+ if(local!==null&&!strong.test(t)&&!notice.test(t)&&(local>=-0.50||(local>=-0.78&&(danger||request.test(t)||/收貨地址|個資|撥款|無法送達|到期|交易|賣場|身分證|兌換|客服/.test(t)))))return 'sensitiveTW'
+ if(local!==null&&local<=-0.96&&v!==null&&v>=0.60&&v<1.15&&!extraAction&&!danger&&!request.test(t)&&!strong.test(t))return 'dailyTW'
+ if(!request.test(t)&&!strong.test(t)&&everyday.test(t)&&(v===null||v<0.8))return 'chat'
+ if(notice.test(t)&&!/(https?:|www\.|回傳|給我|登入|點擊|加line|立即匯款)/i.test(t)&&!strong.test(t))return 'notice'
+ if(strong.test(t))return 'action'
+ if(v===null)return 'unknown'
+ if(request.test(t)&&v>0)return 'sensitive'
+ return v>=0.60?'model':'ordinary'
+}
+const examples={'包裹通知':'您的包裹配送失敗，請立即點擊 https://parcel.example 補繳運費，逾期退回。','投資邀約':'老師帶你穩賺不賠，保證獲利，今天加入群組並匯款即可領取紅利。','假客服':'客服通知：帳戶即將凍結，請立刻回傳簡訊驗證碼。','到貨通知':'您訂購的商品已送達指定門市，請攜帶證件取貨。','刷卡通知':'您尾號1234信用卡於今日消費500元。','手搖飲':'幫我買杯微糖少冰','防詐提醒':'請勿告知任何人您的驗證碼','日常約定':'明天下午三點圖書館見，記得帶上次的筆記。'}
+const rules=[
+[/匯款|汇款|轉帳|转账|補繳|付款|ATM/gi,'款項要求','從原訂單或銀行官方 App 確認金額與收款人。'],
+[/驗證碼|验证码|密碼|密码|OTP/gi,'帳戶資料','即使對方自稱客服，也別提供密碼或驗證碼。'],
+[/立即|立刻|逾期|凍結|冻结|限時|馬上/g,'時間壓力','先暫停操作，從自己熟悉的管道聯絡對方。'],
+[/https?:\/\/[^\s，。]+|www\.\S+|點擊|点击/gi,'連結導引','自行開啟官方網站查詢，避免直接使用訊息連結。'],
+[/穩賺|保證獲利|稳赚|保本|高報酬|翻倍/g,'收益承諾','獨立查核業者身分及投資條件。']]
+const el=id=>document.getElementById(id),box=el('msg'),out=el('answer')
+function add(tag,text,cls=''){let e=document.createElement(tag);e.textContent=text;e.className=cls;out.append(e);return e}
+function refresh(){el('count').textContent=box.value.length+' / 2000';el('go').disabled=!box.value.trim();out.replaceChildren();add('h3','等待分析');add('p','可先選一則範例，再按「分析訊息」。');add('b','如何判讀？');add('p','綜合模型分數和台灣常見用語判讀。標色只提示關鍵字，提醒他人防詐也可能出現這些字。')}
+function run(){let s=box.value.trim();if(!s)return
+let v=score(s),hits=[],ranges=[]
+for(let rule of rules){let matches=[...s.matchAll(rule[0])];if(matches.length)hits.push(rule);for(let m of matches)ranges.push([m.index,m.index+m[0].length])}
+const kind=classify(s,v),risk=['pressure','action','model','sensitive','sensitiveTW'].includes(kind)
+out.replaceChildren();add('h3',kind==='unknown'?'文字線索不足，無法判讀':risk?'疑似風險，請先查證':'未見明顯風險',risk?'alert':'')
+add('p',({pressure:'訊息結合金錢要求與威脅、保密或獎勵，請另行確認。',advisory:'內容類似公共警示，請透過主管機關確認最新資訊。',routine:'用語符合一般通知，仍請透過原訂單或官方管道確認。',dailyTW:'原模型曾提示風險，台灣模型較傾向日常用語。仍請確認對方身分。',sensitiveTW:'台灣模型偵測到與機關引用的詐騙訊息相似的用語。',chat:'符合日常生活用語，未發現敏感要求。此判讀來自文字規則。',notice:'語句像是提醒或完成通知，仍請確認上下文。',action:'符合敏感操作或外部連結規則，請另外確認來源。',sensitive:'訊息涉及敏感事項，原模型也判為風險。',model:'模型分數達到一般對話的警示門檻。',ordinary:'未達一般對話的警示門檻。',unknown:'請補充前後文並遮掉個人資料。'})[kind])
+add('b','規則提示 · '+hits.length+' 類線索')
+if(hits.length){let q=add('blockquote',''),p=0;for(let [a,b] of ranges.sort((x,y)=>x[0]-y[0])){if(a<p)continue;q.append(s.slice(p,a));let m=document.createElement('mark');m.textContent=s.slice(a,b);q.append(m);p=b}q.append(s.slice(p))
+for(let [,name,tip] of hits)add('p',name+'｜'+tip)}
+else add('p','未命中目前的提示規則。涉及身分或金錢時，仍應透過已知管道確認。')
+add('small','模型與規則都可能誤判，無法確認寄件者身分。')}
+for(let [label,s] of Object.entries(examples)){let btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{box.value=s;refresh();box.focus()};el('samples').append(btn)}
+box.oninput=refresh;box.onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')run()};el('reset').onclick=()=>{box.value='';refresh();box.focus()};el('go').onclick=run;refresh()
+</script></html>
