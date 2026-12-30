@@ -2,7 +2,7 @@
 
 台灣繁體中文詐騙訊息辨識與誤報分析。輸入訊息後，網頁顯示風險判斷、規則標色與查證建議。操作影片中的購物訊息是待查證案例，聯絡帳號已遮蔽。模型無法驗證寄件者身分。
 
-[展示影片 MP4](HW03_Demo.mp4) · [Colab 筆記本](https://colab.research.google.com/github/sunny333000/HW03/blob/main/HW03.ipynb)
+[直接操作訊息守門員](https://sunny333000.github.io/HW03/) · [展示影片 MP4](HW03_Demo.mp4) · [Colab 筆記本](https://colab.research.google.com/github/sunny333000/HW03/blob/main/HW03.ipynb)
 
 ## 執行方式
 
@@ -34,3 +34,4 @@ python benchmark.py
 - 網頁使用兩個 LinearSVC 加上規則，與上述對照實驗不同。tw_eval.json 是網頁版本回歸紀錄，曾依樣本調整規則。audit.json 為另取的八則小樣本，audit_results.json 每列依序為預期、TW 4.0 與 TW 5.0，1 表示警示。新版對四則補助風險皆警示，四則銀行通知仍誤報三則。
 
 本專題使用生成式 AI 協助整理資料、撰寫程式與製作展示。展示影片不含真實聯絡方式。
+
